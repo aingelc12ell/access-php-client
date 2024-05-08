@@ -1,0 +1,9 @@
+<?php
+
+defined('ACCESS_API_URL') or define('ACCESS_API_URL','https://access.school.edu/api/index.php');
+defined('ACCESS_API_KEY') or define('ACCESS_API_KEY','xCodeForAPI');
+defined('ACCESS_API_HASH') or define('ACCESS_API_HASH','hexHashStringProvided');
+defined('ACCESS_SYSTEM_ID') or define('ACCESS_SYSTEM_ID','ACCESS-system-id');
+defined('SCHOOLNAMESETTINGS') or define('SCHOOLNAMESETTINGS','DM');
+
+defined('ACCESS_API_DEBUG') or define('ACCESS_API_DEBUG',true);
