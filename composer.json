@@ -1,0 +1,14 @@
+{
+  "name": "aingelc12ell/access-php-api",
+  "description": "PHP API client for ACCESS School System",
+  "minimum-stability": "stable",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "AingelSy",
+      "email": "email@example.com"
+    }
+  ],
+  "require": {
+  }
+}
