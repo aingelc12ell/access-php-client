@@ -36,9 +36,7 @@ class Student{
             'call' => 'auth',
             'studidpass' => $this->ID,
             'field' => 'studidpass',
-            'params' => array(
-                'pass' => $password,
-                )
+            'params' => $password,
             ]);
     }
     function getCurriculum($params=array()){
