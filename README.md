@@ -2,6 +2,12 @@
 
 This API provides a ready-to-use codes to integrate developments into the core data of ACCESS School Management System.
 
+Install
+```
+composer require aingelc12ell\access-php-api
+```
+Rename and modify config.sample to config.php. The values are as provided and available from the hosting school.
+
 Basic Usage:
 ```
 $Client = new ACCESS\Client(array(
