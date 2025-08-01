@@ -4,7 +4,7 @@ This API provides a ready-to-use codes to integrate developments into the core d
 
 Install
 ```
-composer require aingelc12ell\access-php-api
+composer require aingelc12ell/access-php-api
 ```
 Rename and modify config.sample to config.php. The values are as provided and available from the hosting school.
 
