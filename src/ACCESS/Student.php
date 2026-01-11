@@ -1,121 +1,147 @@
 <?php
 
-namespace ACCESS;
-class Student{
+namespace ACCESS\API;
+class Student
+{
     private $ID;
-    private $Request = array();
-    
-    function __construct($studid,$term='',$schoolyear=''){
+    private $Request = [];
+
+    function __construct($studid, $term = '', $schoolyear = '')
+    {
         $this->ID = $studid;
-        if($term!=''){
+        if($term != ''){
             $this->setTerm($term);
         }
-        if($schoolyear!=''){
+        if($schoolyear != ''){
             $this->setSchoolYear($schoolyear);
         }
     }
-    function setTerm($term){
+
+    function setTerm($term)
+    {
         $this->Request['term'] = $term;
     }
-    function setSchoolYear($schoolyear){
+
+    function setSchoolYear($schoolyear)
+    {
         $this->Request['schoolyear'] = $schoolyear;
     }
-    
+
     ## calls
-    function getInfo($params=array()){
-        return array_merge($this->Request,$params,[
+    function getInfo($params = [])
+    {
+        return array_merge($this->Request, $params, [
             'action' => 'student',
             'call' => 'info',
             'studidinfo' => $this->ID,
             'field' => 'studidinfo',
-            ]);
+        ]);
     }
-    function authenticate($password){
-        return array_merge($this->Request,[
+
+    function authenticate($password)
+    {
+        return array_merge($this->Request, [
             'action' => 'student',
             'call' => 'auth',
             'studidpass' => $this->ID,
             'field' => 'studidpass',
+            /*'params' => array(
+                'pass' => $password,
+                )*/
             'params' => $password,
-            ]);
+        ]);
     }
-    function getCurriculum($params=array()){
-        return array_merge($this->Request,$params,[
+
+    function getCurriculum($params = [])
+    {
+        return array_merge($this->Request, $params, [
             'action' => 'student',
             'call' => 'curriculum',
             'studcurr' => $this->ID,
             'field' => 'studcurr',
-            ]);
+        ]);
     }
-    function getGrades($params=array()){
-        return array_merge($this->Request,$params,[
+
+    function getGrades($params = [])
+    {
+        return array_merge($this->Request, $params, [
             'action' => 'student',
             'call' => 'grades',
             'studgrd' => $this->ID,
             'field' => 'studgrd',
-            ]);
+        ]);
     }
-    function getAssessment($params=array()){
-        return array_merge($this->Request,$params,[
+
+    function getAssessment($params = [])
+    {
+        return array_merge($this->Request, $params, [
             'action' => 'student',
             'call' => 'assessment',
             'studgrd' => $this->ID,
             'field' => 'studgrd',
-            ]);
+        ]);
     }
-    
-    function getBalances($params=array()){
-        return array_merge($this->Request,$params,[
+
+    function getBalances($params = [])
+    {
+        return array_merge($this->Request, $params, [
             'action' => 'student',
             'call' => 'balance',
             'studbal' => $this->ID,
             'field' => 'studbal',
-            ]);
+        ]);
     }
-    
-    function getLedgers($params=array()){
-        return array_merge($this->Request,$params,[
+
+    function getLedgers($params = [])
+    {
+        return array_merge($this->Request, $params, [
             'action' => 'student',
             'call' => 'ledgerHistory',
             'studlh' => $this->ID,
             'field' => 'studlh',
-            ]);
+        ]);
     }
-    
-    function enlistment($params=array()){
-        return array_merge($this->Request,$params,[
+
+    function enlistment($params = [])
+    {
+        return array_merge($this->Request, $params, [
             'action' => 'student',
             'call' => 'enlistment',
             'studel' => $this->ID,
             'field' => 'studel',
-            ]);
+        ]);
     }
-    function enlist($schedules,$params=array()){
-        return array_merge($this->Request,$params,[
+
+    function enlist($schedules, $params = [])
+    {
+        return array_merge($this->Request, $params, [
             'action' => 'student',
             'call' => 'enlist',
             'studem' => $this->ID,
             'field' => 'studem',
             'params' => $schedules,
-            ]); 
+        ]);
     }
-    function drop($schedules,$params=array()){
-        return array_merge($this->Request,$params,[
+
+    function drop($schedules, $params = [])
+    {
+        return array_merge($this->Request, $params, [
             'action' => 'student',
             'call' => 'drop',
             'studrp' => $this->ID,
             'field' => 'studrp',
             'params' => $schedules,
-            ]); 
+        ]);
     }
-    
-    function register($data,$params=array()){
-        return array_merge($this->Request,$params,[
+
+    function register($data, $params = [])
+    {
+        return array_merge($this->Request, $params, [
             'action' => 'student',
             'call' => 'register',
             'field' => 'register',
-            'register' => substr(uniqid(''),0,7),
-            'params' => $data
-            ]);
+            'register' => substr(uniqid(''), 0, 7),
+            'params' => $data,
+        ]);
     }
 }
